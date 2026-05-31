@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Convert PDFs, Office documents, HTML, JSON, CSV, XML, EPUB, ZIP, and text files into Markdown with MarkItDown."
+    />
+    <title>MarkItDown Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="/">
+          <span class="brand-mark">M</span>
+          <span>MarkItDown Web</span>
+        </a>
+        <a class="github-link" href="https://github.com/microsoft/markitdown" rel="noreferrer" target="_blank">
+          Microsoft MarkItDown
+        </a>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Document to Markdown converter</p>
+          <h1>Turn messy files into clean, LLM-ready Markdown.</h1>
+          <p class="lede">
+            Drop a document, run it through Microsoft MarkItDown, and copy the structured Markdown output in seconds.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button primary" href="#converter">Convert a file</a>
+            <a class="button secondary" href="#formats">Supported formats</a>
+          </div>
+        </div>
+
+        <aside class="terminal-card" aria-label="Example conversion">
+          <div class="terminal-bar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <pre><code>$ markitdown report.pdf
+
+# Quarterly Review
+
+## Revenue
+| Region | Growth |
+| ------ | ------ |
+| APAC   | 18%    |
+
+- Extracts headings
+- Keeps tables useful
+- Produces Markdown for AI workflows</code></pre>
+        </aside>
+      </section>
+
+      <section class="converter-panel" id="converter">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Private by design</p>
+            <h2>Upload one file</h2>
+          </div>
+          <p class="limit">Max 10 MB. URLs and file paths are intentionally disabled.</p>
+        </div>
+
+        <form class="dropzone" id="convert-form">
+          <input
+            id="file-input"
+            name="file"
+            type="file"
+            accept=".pdf,.docx,.pptx,.xlsx,.xls,.html,.htm,.txt,.csv,.json,.xml,.zip,.epub,.md"
+          />
+          <label for="file-input" id="drop-label">
+            <span class="drop-icon">MD</span>
+            <strong>Drop a file here or browse</strong>
+            <small>PDF, DOCX, PPTX, XLSX, XLS, HTML, CSV, JSON, XML, EPUB, ZIP, Markdown, or text</small>
+          </label>
+        </form>
+
+        <div class="status-row">
+          <p id="status-text">Waiting for a file.</p>
+          <div class="output-actions">
+            <button class="button secondary compact" id="copy-button" type="button" disabled>Copy Markdown</button>
+            <button class="button secondary compact" id="download-button" type="button" disabled>Download .md</button>
+          </div>
+        </div>
+
+        <textarea
+          id="output"
+          class="output"
+          spellcheck="false"
+          placeholder="Converted Markdown will appear here."
+          aria-label="Converted Markdown"
+        ></textarea>
+      </section>
+
+      <section class="grid" id="formats" aria-label="Details">
+        <article>
+          <span class="card-number">01</span>
+          <h3>Structured output</h3>
+          <p>Preserves useful document structure such as headings, lists, links, and tables instead of flattening everything.</p>
+        </article>
+        <article>
+          <span class="card-number">02</span>
+          <h3>Server-side conversion</h3>
+          <p>The Vercel Python function runs MarkItDown directly, so the frontend stays lightweight and deployable.</p>
+        </article>
+        <article>
+          <span class="card-number">03</span>
+          <h3>Narrow inputs</h3>
+          <p>Only uploaded files with known extensions are accepted. Remote URLs and arbitrary paths are blocked.</p>
+        </article>
+      </section>
+    </main>
+
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>
